@@ -181,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 .bnav{display:none}
 @media (max-width:640px){
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-top:1px solid var(--line);
+  .bnav{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-top:1px solid var(--line);
     padding:4px env(safe-area-inset-right,0px) calc(4px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
   .bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700;color:var(--muted);padding:2px 0}
   .bnav button svg{width:18px;height:18px}
@@ -339,14 +339,87 @@ textarea.inp{font-family:var(--f-mono);font-size:13px;resize:vertical}
 .tinfo{display:grid;gap:4px;border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:10px;padding:10px 12px;font-size:13px}.tinfo span{color:var(--muted)}
 .tl2 .item{padding:12px 16px}.tl2 .body{cursor:pointer}
 @media (max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:861px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ubar{padding-left:10px;padding-right:10px}.home{padding:14px 10px}.sset{padding-left:10px;padding-right:10px}.vsw{margin:10px 10px 0}.bnav button{font-size:9.5px}}
+/* SETTIMANA NEL MESE */
+.wkrow{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:6px 6px 2px;font-size:12px;color:var(--muted)}
+.wkrow b{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.wkrow.now b{background:var(--accent);color:var(--on-accent);padding:1px 7px;border-radius:5px}
+@media (max-width:640px){.wkrow{padding:5px 2px 1px;font-size:11px}}
+/* SAS */
+.sasT{font-size:clamp(28px,4vw,40px)!important}
+.sline{margin:0 16px 12px;font-size:14px;max-width:80ch}
+.ukpi.sk{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ukpi .k .kl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.ukpi .k.wide{grid-column:span 2}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--p1);font-weight:700}.warn{color:var(--p2);font-weight:700}
+.gtag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);color:var(--ink)}
+.gtag.pos{background:color-mix(in srgb,var(--ok) 14%,var(--paper));border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.gtag.neg{background:color-mix(in srgb,var(--p1) 12%,var(--paper));border-color:color-mix(in srgb,var(--p1) 40%,transparent);color:var(--p1)}
+.gtag.warn{background:color-mix(in srgb,var(--p2) 12%,var(--paper));border-color:color-mix(in srgb,var(--p2) 40%,transparent);color:var(--p2)}
+.ttag{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.sbrief{margin:0 16px 12px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--sunk)}
+.sbrief summary{font-weight:800;cursor:pointer}
+.brief{margin:8px 0 4px;padding-left:18px;display:grid;gap:6px;font-size:14px}.brief ol{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}
+.stabs{display:flex;gap:4px;overflow-x:auto;padding:8px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);background:var(--paper);z-index:3;scrollbar-width:thin}
+.stabs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sbody{padding:0 0 10px}
+.ss{padding:14px 16px;border-bottom:1px solid var(--line);min-width:0}
+.ss h3{margin:0 0 10px;font-size:16px}.ss h3.rh{font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ss h4{margin:0 0 6px;font-size:15px}
+.ss .sline{margin:0 0 12px}.ss .ukpi{padding:0}
+.sfil{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.sfil label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}.sfil select{min-width:180px}
+.stw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.st{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.st th{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line);background:var(--sunk);white-space:nowrap}
+.st td{padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}
+.st th.n,.st td.n{text-align:right;white-space:nowrap}
+.st td.t0{font-weight:700}
+.st.az td:nth-child(1){min-width:300px}.st.az td:nth-child(4){min-width:220px}
+.azn{display:inline-grid;place-items:center;min-width:22px;height:20px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);font-size:11px;font-weight:800;margin-right:4px}
+.ukpi .k b span{font-size:inherit}.ukpi .k b .gtag{font-size:16px;padding:3px 12px}
+.st td.t0{white-space:nowrap}.st.az td.t0,.st.wrap td.t0{white-space:normal}
+.st.wrap td{white-space:normal}.st.fit{table-layout:auto}.st.fit td:last-child{min-width:0}
+.callout{display:grid;gap:4px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 7%,var(--paper));border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}.callout span{font-size:12.5px;color:var(--muted)}
+.pie svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:none;gap:4px}
+.plist li{display:flex;align-items:center;gap:8px;font-size:13.5px}.plist i{width:12px;height:12px;border-radius:3px;flex:none}.plist span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plist b{font-variant-numeric:tabular-nums}
+.b3lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}.b3lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.b3lg .b3h{margin-left:auto;font-weight:700}
+.ca{--bc:var(--accent)}.cb{--bc:color-mix(in srgb,var(--accent) 40%,var(--paper))}.cc{--bc:var(--p2)}
+.b3lg i.ca,.b3lg i.cb,.b3lg i.cc{background:var(--bc)}
+.b3r,.rkr{display:grid;grid-template-columns:190px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.rkr{grid-template-columns:190px minmax(0,1fr)}
+.b3n{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.b3b{display:grid;gap:2px}.br{display:flex;align-items:center;gap:6px;height:12px}.br i{display:block;height:100%;min-width:2px;border-radius:2px;background:var(--bc)}.br span{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.b3i{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rkb{position:relative;display:flex;align-items:center;gap:6px;height:18px}.rkb i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--accent) 45%,var(--paper))}.rkb i.up{background:var(--ok)}
+.rkb em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--p1)}.rkb span{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rkavg{font-size:12px;color:var(--p1);font-weight:700;margin-top:6px}
+.slegend{margin:14px 16px 4px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--sunk)}
+.slegend summary{font-weight:800;cursor:pointer}.slegend dl{margin:10px 0 0;display:grid;gap:8px}.slegend dt{font-weight:800;font-size:13.5px}.slegend dd{margin:0;font-size:13px;color:var(--muted)}
+@media (max-width:980px){.ukpi.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .sline{margin:0 10px 10px}.sbrief,.slegend{margin-left:10px;margin-right:10px}.stabs{padding:8px 10px;top:env(safe-area-inset-top,0px)}.ss{padding:12px 10px}
+  .pie .plbl{display:none}.plist{display:grid}
+  .b3r{grid-template-columns:96px minmax(0,1fr) 34px;gap:6px}.rkr{grid-template-columns:110px minmax(0,1fr)}.b3n{font-size:12px}
+  .stw{border:0;overflow:visible}.st,.st tbody,.st tr,.st td{display:block;width:100%}.st thead{display:none}
+  .st tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:6px 10px;background:var(--paper)}
+  .st td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right;white-space:normal}
+  .st td::before{content:attr(data-l);font-weight:700;color:var(--muted);text-align:left;font-size:12px;flex:none;max-width:45%}
+  .st td.t0{font-size:15px;justify-content:flex-start;text-align:left;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}.st td.t0::before{display:none}
+  .st.az td:nth-child(1),.st.az td:nth-child(4){min-width:0}.st td.t0{white-space:normal}.sasT{font-size:28px!important}
+  .mtop .mtitle{flex-basis:100%}
+  .ukpi .k.wide{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <div class="top">
-    <nav class="tabs" aria-label="Sezioni"><button data-v="home">Home</button><button data-cal>Calendario</button><button data-v="pal">Pallet</button><button data-v="set">Impostazioni</button></nav>
+    <nav class="tabs" aria-label="Sezioni"><button data-v="home">Home</button><button data-cal>Calendario</button><button data-v="pal">Pallet</button><button data-v="sas">SAS</button><button data-v="set">Impostazioni</button></nav>
     <span class="sp"></span>
   </div>
   <main id="main" class="paper"><p class="loading">Caricamento del calendario…</p></main>
@@ -356,6 +429,7 @@ textarea.inp{font-family:var(--f-mono);font-size:13px;resize:vertical}
   <button data-cal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12" width="4" height="4" rx="1"/></svg>Calendario</button>
   <button class="plus" id="bAdd" aria-label="Aggiungi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-v="pal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="9" rx="1"/><path d="M2 18h20M5 18v3M12 18v3M19 18v3M4 14v4M20 14v4M12 5v9"/></svg>Pallet</button>
+  <button data-v="sas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>SAS</button>
   <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Impostazioni</button>
 </nav>
 <div id="modalRoot"></div><div id="toastRoot"></div><div id="alarmRoot"></div>
@@ -467,6 +541,7 @@ function startData(uid){
   unsubs.push(col("tasks").where("date",">=",cut).limit(1000).onSnapshot(s=>{S.tasksRecent=new Map(s.docs.map(d=>[d.id,d.data()]));merge();S.ready.recent=true;render()},fail));
   unsubs.push(col("done").where("date",">=",cut).limit(1000).onSnapshot(s=>{S.done=new Map(s.docs.map(d=>[d.id,d.data()]));S.ready.done=true;render()},fail));
   unsubs.push(col("shtpl").limit(200).onSnapshot(s=>{S.tpl=new Map(s.docs.map(d=>[d.id,d.data()]));if(S.view!=="pal")render()},fail));
+  unsubs.push(col("sas").limit(3).onSnapshot(s=>{const d=s.docs.find(x=>x.id==="last");S.sas=d?d.data():null;if(S.view==="sas"||S.view==="home")render()},fail));
   unsubs.push(col("pallet").limit(5).onSnapshot(s=>{const d=s.docs.find(x=>x.id==="plan");S.pal=Object.assign({},PAL0,d?d.data():{});palSnapshot()},fail));
   AG.initNotifs();
 }
@@ -494,7 +569,7 @@ const goCal=()=>{S.focus=null;if(S.view==="day"||S.view==="month"){S.date=today(
 document.querySelectorAll("[data-cal]").forEach(b=>b.onclick=goCal);
 function calSwitch(){return '<div class="vsw" role="group" aria-label="Vista calendario"><button data-cv="day" aria-pressed="'+(S.view==="day")+'">Giorno</button><button data-cv="month" aria-pressed="'+(S.view==="month")+'">Mese</button></div>'}
 function bindCalSwitch(){main.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{if(b.dataset.cv==="month")S.month=S.date.slice(0,8)+"01";setView(b.dataset.cv)})}
-document.getElementById("bAdd").onclick=()=>{if(!ready())return;if(S.view==="pal"){const t=today(),rows=palRows();openPalDay(rows.some(r=>r.d===t)?t:rows[0].d);return}if(S.view==="set"){openTplEdit(null);return}if(S.view==="tpl"){openTplTask(S.tplId,null);return}openTask({pri:2,date:S.view==="day"?S.date:today()})};
+document.getElementById("bAdd").onclick=()=>{if(!ready())return;if(S.view==="pal"){const t=today(),rows=palRows();openPalDay(rows.some(r=>r.d===t)?t:rows[0].d);return}if(S.view==="set"){openTplEdit(null);return}if(S.view==="sas"){const f=document.getElementById("sFile");if(f)f.click();return}if(S.view==="tpl"){openTplTask(S.tplId,null);return}openTask({pri:2,date:S.view==="day"?S.date:today()})};
 (function(){let x0=null,y0=0;
   main.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest(".filters"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   main.addEventListener("touchend",e=>{if(x0==null||(S.view!=="day"&&S.view!=="month")){x0=null;return}const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
@@ -508,7 +583,7 @@ function render(what){
   document.querySelectorAll('[data-v="set"]').forEach(b=>{if(S.view==="tpl")b.setAttribute("aria-current","page")});
   if(S.noData||!ready())return;
   if(S.view==="pal"){const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&main.contains(ae)&&!what){S.palPending=true;return}}
-  if(S.view==="home")renderHome();else if(S.view==="month")renderMonth();else if(S.view==="pal")renderPal();else if(S.view==="set")renderSet();else if(S.view==="tpl")renderTpl();else renderDay();
+  if(S.view==="home")renderHome();else if(S.view==="month")renderMonth();else if(S.view==="pal")renderPal();else if(S.view==="set")renderSet();else if(S.view==="tpl")renderTpl();else if(S.view==="sas")renderSas();else renderDay();
   checkAlarms();queueNotifs();
 }
 /* notifiche sul telefono: prossimi 7 giorni */
@@ -537,6 +612,7 @@ function renderMonth(){
   for(let i=0;i<42;i++){
     const d=addDays(start,i),dd=parse(d),w=wd(d);
     if(i>=35&&dd.getMonth()!==m)break;
+    if(i%7===0)h+='<div class="wkrow'+(d<=t&&t<=addDays(d,6)?' now':'')+'"><b>Week '+fyWeek(d)+'</b><span>'+esc(shortDate(d))+' – '+esc(shortDate(addDays(d,6)))+'</span></div>';
     const occ=tasksOn(d,d===t),open=occ.filter(o=>!o.done),sh=shiftsOn(d);
     h+='<div class="cell'+(dd.getMonth()!==m?' out':'')+(d===t?' today':'')+'" role="button" tabindex="0" style="--wc:'+wcOf(w)+'" data-d="'+d+'" aria-label="'+esc(longDate(d))+'">';
     if(sh.length)sh.forEach(s=>{h+='<button class="sh" data-sid="'+esc(s.id)+'" data-sd="'+d+'" title="Modifica turno" style="--sc:'+shcOf(s.it.color)+'"><span class="f">'+esc(s.it.title||"Turno")+' · '+esc(s.it.start||"")+'–'+esc(s.it.end||"")+'</span><span class="x">'+esc((s.it.start||"").slice(0,2))+'–'+esc((s.it.end||"").slice(0,2))+'</span></button>'});
@@ -576,7 +652,7 @@ function renderDay(){
   let occ=tasksOn(d,true);
   const total=occ.length,done=occ.filter(o=>o.done).length;
   const shown=S.rep?occ.filter(o=>o.it.rep===S.rep):occ;
-  let h=calSwitch()+'<div class="dtop" style="--wc:'+wcOf(w)+'"><button class="nav" id="dp" aria-label="Giorno precedente">‹</button><div class="dtitle"><div class="rel">'+esc(relLabel(d))+'</div><h2>'+esc(longDate(d))+'</h2></div>'+(d!==today()?'<button class="btn sm" id="dToday">Oggi</button>':'')+'<button class="nav" id="dn" aria-label="Giorno successivo">›</button>';
+  let h=calSwitch()+'<div class="dtop" style="--wc:'+wcOf(w)+'"><button class="nav" id="dp" aria-label="Giorno precedente">‹</button><div class="dtitle"><div class="rel">'+esc(relLabel(d))+' · Week '+fyWeek(d)+'</div><h2>'+esc(longDate(d))+'</h2></div>'+(d!==today()?'<button class="btn sm" id="dToday">Oggi</button>':'')+'<button class="nav" id="dn" aria-label="Giorno successivo">›</button>';
   h+='<div class="count"><b>'+done+' su '+total+' fatte</b><div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div></div></div>';
   h+='<div class="dband">';
   shiftsOn(d).forEach(s=>{h+='<button class="shift" data-shift="'+esc(s.id)+'" style="--sc:'+shcOf(s.it.color)+'"><b>'+esc(s.it.title||"Turno")+'</b><span>'+esc(s.it.start||"")+'–'+esc(s.it.end||"")+'</span></button>'});
@@ -1106,7 +1182,7 @@ function renderHome(){
   const t=today(),hr=new Date().getHours(),occ=tasksOn(t,true),open=occ.filter(o=>!o.done).sort((a,b)=>(Number(a.it.pri||3)-Number(b.it.pri||3))||((a.it.by||"99").localeCompare(b.it.by||"99")));
   const urg=open.filter(o=>Number(o.it.pri)===1).length,sh=shiftsOn(t),done=occ.length-open.length;
   const rows=palRows(null,0),now=rows.find(r=>r.d===t),pn=palProd(rows,"n"),pm=palProd(rows,"m"),f=x=>(Math.round(x*10)/10).toLocaleString("it-IT");
-  let h='<div class="home"><div class="hhead"><div class="rel">'+(hr<13?'Buongiorno':hr<18?'Buon pomeriggio':'Buonasera')+'</div><h2>'+esc(longDate(t))+'</h2></div><div class="hgrid">';
+  let h='<div class="home"><div class="hhead"><div class="rel">'+(hr<13?'Buongiorno':hr<18?'Buon pomeriggio':'Buonasera')+' · Week '+fyWeek(t)+'</div><h2>'+esc(longDate(t))+'</h2></div><div class="hgrid">';
   h+='<button class="hcard" data-go="day"><span class="hic" style="--hc:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="hti">Calendario</span>'+
     '<span class="hsh">'+(sh.length?sh.map(s=>'<i style="--sc:'+shcOf(s.it.color)+'">'+esc(s.it.title||"Turno")+' '+esc(s.it.start||"")+'–'+esc(s.it.end||"")+'</i>').join(""):'<i class="none">Nessun turno oggi</i>')+'</span>'+
     '<span class="hnum"><b>'+open.length+'</b> da fare'+(urg?' · <b class="u">'+urg+'</b> urgenti':'')+' · '+done+' fatte</span>'+
@@ -1115,10 +1191,174 @@ function renderHome(){
   h+='<button class="hcard" data-go="pal"><span class="hic" style="--hc:var(--p2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="9" rx="1"/><path d="M2 18h20M5 18v3M12 18v3M19 18v3M4 14v4M20 14v4M12 5v9"/></svg></span><span class="hti">Strumento pallet</span>'+
     (now?'<span class="hnum">Oggi: <b>'+now.at9+'</b> alle 9 · <b>'+now.end+'</b> a fine giornata</span>':'<span class="hnum">Piano '+esc(shortDate(rows[0].d))+' – '+esc(shortDate(rows[20].d))+'</span>')+
     '<span class="hlist"><span style="--pc:var(--accent)">Notturno: '+f(pn.avg)+' pallet/notte</span><span style="--pc:var(--p2)">Alle 6: '+f(pm.avg)+' pallet/turno</span></span><span class="hgo">Apri lo strumento pallet ›</span></button>';
+  {const sd=S.sas;h+='<button class="hcard" data-go="sas"><span class="hic" style="--hc:var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="hti">Analisi SAS</span>'+
+    (sd?'<span class="hnum"><b>'+esc(sd.negozio.settimana.split(" (")[0])+'</b> · vendite <b>'+fE(sd.negozio.vendite)+'</b> ('+fSP(sd.negozio.vs_budget_pct)+' vs budget)</span><span class="hlist"><span style="--pc:var(--p1)">Da recuperare: '+fSE(sd.negozio.opportunita_da_recuperare_eur)+'</span><span style="--pc:var(--accent)">'+sd.azioni.length+' azioni nel piano</span></span>':'<span class="hnum">Nessun SAS caricato</span><span class="hlist"><span class="none">Carica il file della settimana per l\'analisi</span></span>')+'<span class="hgo">Apri l\'analisi SAS ›</span></button>'}
   h+='<button class="hcard" data-go="set"><span class="hic" style="--hc:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="hti">Impostazioni</span><span class="hnum">'+S.tpl.size+(S.tpl.size===1?' turno tipo':' turni tipo')+'</span><span class="hlist"><span class="none">Turni con attività di default, account</span></span><span class="hgo">Apri ›</span></button>';
   h+='</div></div>';
   main.innerHTML=h;
   main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="day"){S.date=today();S.focus=null}setView(g)});
+}
+
+/* ---------- SETTIMANA FISCALE ---------- */
+/* Week 1 = lunedì 14 settembre 2026 (Week 11 = lunedì 23 novembre); 52 settimane per anno */
+const FY_W1="2026-09-14";
+function fyWeek(d){const m=mondayOf(d),k=Math.floor(Math.round((parse(m)-parse(FY_W1))/864e5)/7);return ((k%52)+52)%52+1}
+
+/* ---------- ANALISI SAS · ultima settimana caricata ---------- */
+S.sas=null;S.sasTab="piano";S.sasF={rep:"",tipo:""};
+const fE=v=>v==null?"—":Math.round(v).toLocaleString("it-IT")+" €";
+const fN=(v,d=0)=>v==null?"—":Number(v).toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fP=(v,d=1)=>v==null?"—":fN(v,d)+"%";
+const sg=(v,txt)=>v==null?"—":(v>0?"+":v<0?"−":"")+txt(Math.abs(v));
+const fSE=v=>sg(v,x=>fE(x));const fSP=v=>sg(v,x=>fP(x));
+const opp=v=>'<span class="'+(v>0?"pos":v<0?"neg":"")+'">'+fSE(v)+'</span>';
+const idxC=v=>v==null?"—":'<span class="'+(v>=120?"pos":v<80?"neg":"")+'">'+fN(v)+'</span>';
+const pctC=v=>'<span class="'+(v>0?"pos":v<0?"neg":"")+'">'+fSP(v)+'</span>';
+const GIUD={Investire:"pos",Correggere:"neg",Ridurre:"warn",Mantenere:"",["Senza spazio"]:"warn"};
+const giu=g=>'<span class="gtag '+(GIUD[g]||"")+'">'+esc(g)+'</span>';
+const cut=(s,n)=>{s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s};
+const PAL=["#23324F","#C77A1E","#3C7D5E","#B4232F","#2F62A8","#8E5568","#2F6E6E","#9A7A2C","#6A58B0","#7A8596","#C25B3A","#4C6B45","#A04C7E","#3E8FA0","#7D6A3A","#55607A"];
+
+function tbl(cols,rows,cls){
+  return '<div class="stw"><table class="st '+(cls||"")+'"><thead><tr>'+cols.map(c=>'<th class="'+(c.n?"n":"")+'">'+c.l+'</th>').join("")+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr>'+cols.map((c,i)=>'<td data-l="'+esc(c.l.replace(/<[^>]+>/g,""))+'" class="'+(c.n?"n":"")+(i===0?" t0":"")+'">'+c.f(r)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function pie(items,title){
+  items=items.filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const tot=items.reduce((s,x)=>s+x.v,0)||1;
+  const W=820,H=330,cx=W/2,cy=H/2,R=110;let a0=-Math.PI/2,g="";const lab=[];
+  items.forEach((x,i)=>{const a=x.v/tot*2*Math.PI,a1=a0+a,c=PAL[i%PAL.length],lg=a>Math.PI?1:0;
+    const p=(ang,r)=>[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R);
+    g+=items.length===1?'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+c+'"/>':'<path d="M'+cx+','+cy+' L'+x0+','+y0+' A'+R+','+R+' 0 '+lg+' 1 '+x1+','+y1+' Z" fill="'+c+'" stroke="var(--paper)" stroke-width="1.5"><title>'+esc(x.name)+': '+fP(x.v/tot*100)+'</title></path>';
+    const m=a0+a/2;lab.push({m,side:Math.cos(m)>=0?1:-1,y:cy+(R+18)*Math.sin(m),ex:p(m,R+4),t:cut(x.name,24)+" "+fP(x.v/tot*100)});a0=a1});
+  [1,-1].forEach(sd=>{const L=lab.filter(l=>l.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;L.forEach(l=>{if(l.y<last+14)l.y=last+14;last=l.y});
+    const over=last-(H-8);if(over>0)L.forEach(l=>l.y-=over)});
+  lab.forEach(l=>{const lx=cx+sd2(l.side)*(R+28);g+='<g class="plbl"><polyline points="'+l.ex[0]+','+l.ex[1]+' '+(cx+l.side*(R+20))+','+l.y+' '+lx+','+l.y+'" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="'+(lx+l.side*4)+'" y="'+(l.y+4)+'" font-size="12" text-anchor="'+(l.side>0?"start":"end")+'" fill="var(--ink)">'+esc(l.t)+'</text></g>'});
+  return '<div class="pie"><h4>'+esc(title)+'</h4><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">'+g+'</svg><ul class="plist">'+items.map((x,i)=>'<li><i style="background:'+PAL[i%PAL.length]+'"></i><span>'+esc(x.name)+'</span><b>'+fP(x.v/tot*100)+'</b></li>').join("")+'</ul></div>';
+}
+function sd2(s){return s}
+function bars3(items,labels){
+  const max=Math.max(1,...items.flatMap(x=>[x.a||0,x.b||0,x.c||0]));
+  const bar=(v,cls)=>'<div class="br '+cls+'"><i style="width:'+((v||0)/max*100)+'%"></i><span>'+fP(v)+'</span></div>';
+  return '<div class="b3"><div class="b3lg"><span><i class="ca"></i>'+labels[0]+'</span><span><i class="cb"></i>'+labels[1]+'</span><span><i class="cc"></i>'+labels[2]+'</span><span class="b3h">Indice spazio</span></div>'+
+    items.map(x=>'<div class="b3r"><div class="b3n" title="'+esc(x.name)+'">'+esc(x.name)+'</div><div class="b3b">'+bar(x.a,"ca")+bar(x.b,"cb")+bar(x.c,"cc")+'</div><div class="b3i">'+idxC(x.idx)+'</div></div>').join("")+'</div>';
+}
+function rankBars(items,avg,unit){
+  const max=Math.max(1,avg||0,...items.map(x=>x.v||0));
+  return '<div class="rk2">'+items.map(x=>'<div class="rkr"><div class="b3n" title="'+esc(x.name)+'">'+esc(x.name)+'</div><div class="rkb"><i class="'+((x.v||0)>=avg?"up":"dn")+'" style="width:'+((x.v||0)/max*100)+'%"></i><em style="left:'+(avg/max*100)+'%"></em><span>'+fN(x.v,1)+' '+unit+'</span></div></div>').join("")+'<div class="rkavg">Linea = media negozio '+fN(avg,1)+' '+unit+'</div></div>';
+}
+const tile=(l,v,s,cls)=>'<div class="k'+(cls?" "+cls:"")+'"><span class="kl">'+l+'</span><b>'+v+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>';
+
+function sasSummary(d){
+  const N=d.negozio,rep=d.reparti,ord=rep.slice().sort((a,b)=>a.opportunita_eur-b.opportunita_eur).filter(r=>r.opportunita_eur<0).slice(0,3);
+  const inv=rep.filter(r=>r.giudizio==="Investire").map(r=>r.nome),cor=rep.filter(r=>r.giudizio==="Correggere").map(r=>r.nome);
+  const sp=d.azioni.find(a=>a.tipo==="Spazio tra reparti");
+  const subs=R=>d.sottosez.filter(x=>x.reparto===R&&x.tipo==="Potenziale").slice(0,2).map(x=>esc(strip4(x.sottosezione))+' ('+esc(x.sezione.slice(4))+', +'+fE(x.potenziale_sett)+')').join(", ");
+  let h='<ul class="brief">';
+  h+='<li><b>Vendite</b> '+fE(N.vendite)+' ('+pctC(N.vs_budget_pct)+' vs budget '+fE(N.budget)+') · <b>YTD</b> '+fE(N.ytd)+' ('+pctC(N.ytd_vs_budget_pct)+')</li>';
+  h+='<li><b>Opportunità da recuperare</b> '+opp(N.opportunita_da_recuperare_eur)+' <span class="hint">(sulla quota della regione finché il negozio non ha LY)</span></li>';
+  if(ord.length)h+='<li><b>Reparti più sotto la regione</b><ol>'+ord.map(r=>'<li>'+esc(r.nome)+' '+opp(r.opportunita_eur)+(subs(r.reparto)?' · <span class="hint">'+subs(r.reparto)+'</span>':'')+'</li>').join("")+'</ol></li>';
+  h+='<li><b>Investire:</b> '+(inv.length?esc(inv.join(", ")):"nessuno")+' · <b>Correggere:</b> '+(cor.length?esc(cor.join(", ")):"nessuno")+'</li>';
+  if(sp)h+='<li><b>Spazio tra reparti:</b> '+esc(sp.azione)+'</li>';
+  return h+'</ul>';
+}
+const strip4=s=>String(s||"").slice(4).trim();
+
+function renderSas(){
+  const d=S.sas;
+  let h='<div class="utop"><div><h2 class="mname sasT">Cremona 296 · Sales &amp; Space</h2><div class="hint">'+(d?esc(d.negozio.settimana)+' · caricato il '+esc(shortDate(fmt(new Date(d.at||Date.now()))))+(d.file?' · '+esc(d.file):''):'Analisi del file SAS settimanale')+'</div></div><button class="btn primary sm" id="sUp">'+(d?'Carica un nuovo SAS':'Carica il SAS')+'</button><input type="file" id="sFile" accept=".xlsb,.xlsx,application/vnd.ms-excel.sheet.binary.macroEnabled.12" hidden></div>';
+  if(!d){h+='<div class="hello"><b>Nessuna analisi salvata.</b> Carica il file SAS della settimana (.xlsb): l\'app calcola indice spazio, €/ft, opportunità rispetto alla regione, giudizio e piano azioni, e tiene in memoria l\'ultima settimana caricata.</div>';main.innerHTML=h;bindSasUp();return}
+  const N=d.negozio;
+  h+='<p class="sline">'+esc(N.settimana.split(" (")[0])+': vendite <b>'+fE(N.vendite)+'</b> ('+pctC(N.vs_budget_pct)+' vs budget), opportunità da recuperare <b>'+opp(N.opportunita_da_recuperare_eur)+'</b>, <b>'+fN(N.vendite_per_ft,1)+' €/ft</b> di media.</p>';
+  h+='<div class="ukpi sk">'+tile("Vendite settimana",fE(N.vendite),'budget '+fE(N.budget)+' · '+pctC(N.vs_budget_pct))+tile("YTD",fE(N.ytd),'budget '+fE(N.ytd_budget)+' · '+pctC(N.ytd_vs_budget_pct))+
+    tile("Vendite per ft",fN(N.vendite_per_ft,1)+' €','su '+fN(N.ft_totali)+' ft')+tile("Opportunità da recuperare",opp(N.opportunita_da_recuperare_eur),'reparti sotto la regione')+
+    tile("Copertura stock",fN(N.copertura_gg,1)+' gg','riferimento '+fN(N.copertura_rif_gg,1)+' gg')+'</div>';
+  h+='<details class="sbrief" open><summary>In breve</summary>'+sasSummary(d)+'</details>';
+  const tabs=[["piano","Piano azioni"],["neg","Negozio"],["resa","Resa per ft"]].concat(d.reparti.slice().sort((a,b)=>a.reparto.localeCompare(b.reparto)).map(r=>[r.reparto,r.reparto+" "+r.nome]));
+  if(!tabs.some(t=>t[0]===S.sasTab))S.sasTab="piano";
+  h+='<div class="stabs" role="tablist">'+tabs.map(([k,l])=>'<button role="tab" data-st="'+k+'" aria-selected="'+(S.sasTab===k)+'">'+esc(l)+'</button>').join("")+'</div><div class="sbody">';
+  if(S.sasTab==="piano")h+=sasPiano(d);else if(S.sasTab==="neg")h+=sasNeg(d);else if(S.sasTab==="resa")h+=sasResa(d);else h+=sasRep(d,S.sasTab);
+  h+=sasLegend()+'</div>';
+  main.innerHTML=h;bindSasUp();
+  main.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{S.sasTab=b.dataset.st;render("force");const t=main.querySelector(".stabs");if(t)t.scrollIntoView({block:"nearest"})});
+  const at=main.querySelector('.stabs [aria-selected="true"]');if(at)at.scrollIntoView({block:"nearest",inline:"center"});
+  const fr=document.getElementById("fRep"),ft=document.getElementById("fTipo");
+  if(fr)fr.onchange=()=>{S.sasF.rep=fr.value;render("force")};if(ft)ft.onchange=()=>{S.sasF.tipo=ft.value;render("force")};
+}
+const azCols=[{l:"Azione",f:a=>'<span class="azn">'+a.n+'</span> '+esc(a.azione)},{l:"Reparto",f:a=>esc(a.reparto==="00"?"Negozio":a.reparto+" "+a.nome_reparto)},{l:"Tipo",f:a=>'<span class="ttag">'+esc(a.tipo)+'</span>'},{l:"Perché",f:a=>'<span class="hint">'+esc(a.perche)+'</span>'},{l:"Valore",f:a=>a.unita==="ft"?fN(a.valore)+" ft":fE(a.valore)+"/sett",n:1}];
+function sasPiano(d){
+  const reps=[...new Set(d.azioni.map(a=>a.reparto))].sort(),tipi=[...new Set(d.azioni.map(a=>a.tipo))];
+  const l=d.azioni.filter(a=>(!S.sasF.rep||a.reparto===S.sasF.rep)&&(!S.sasF.tipo||a.tipo===S.sasF.tipo));
+  let h='<section class="ss"><h3>Piano azioni</h3><div class="sfil"><label>Reparto <select class="inp" id="fRep"><option value="">Tutti</option>'+reps.map(r=>'<option value="'+r+'"'+(S.sasF.rep===r?' selected':'')+'>'+(r==="00"?"Negozio (spazio tra reparti)":esc(r+" "+(d.azioni.find(a=>a.reparto===r).nome_reparto)))+'</option>').join("")+'</select></label>'+
+    '<label>Tipo <select class="inp" id="fTipo"><option value="">Tutti</option>'+tipi.map(t=>'<option'+(S.sasF.tipo===t?' selected':'')+'>'+esc(t)+'</option>').join("")+'</select></label><span class="hint">'+l.length+' azioni</span></div>';
+  h+=l.length?tbl(azCols,l,"az"):'<p class="hint">Nessuna azione con questi filtri.</p>';
+  return h+'<p class="hint">Gli spostamenti di spazio tra reparti vanno fatti a passi, non tutti insieme.</p></section>';
+}
+function sasNeg(d){
+  const R=d.reparti.slice().sort((a,b)=>b.vendite-a.vendite),N=d.negozio;let h='';
+  h+='<section class="ss">'+pie(R.map(r=>({name:r.nome,v:r.vendite})),"Chi fattura di più: vendite per reparto")+'</section>';
+  h+='<section class="ss"><h3>Vendite, regione e spazio per reparto</h3>'+bars3(R.map(r=>({name:r.reparto+" "+r.nome,a:r.quota_vendite_pct,b:r.quota_regione_pct,c:r.quota_spazio_pct,idx:r.indice_spazio})),["% vendite negozio","% vendite regione","% spazio"])+'</section>';
+  h+='<section class="ss"><h3>Reparti oggi</h3>'+tbl([{l:"Reparto",f:r=>esc(r.reparto+" "+r.nome)},{l:"Vendite €",f:r=>fE(r.vendite),n:1},{l:"LY negozio €",f:r=>fE(r.ly),n:1},{l:"Regione €",f:r=>fE(r.regione_ty),n:1},{l:"Regione LY €",f:r=>fE(r.regione_ly),n:1},{l:"Regione vs LY",f:r=>pctC(r.regione_vs_ly_pct),n:1},{l:"Opportunità €",f:r=>opp(r.opportunita_eur),n:1},{l:"% vendite",f:r=>fP(r.quota_vendite_pct),n:1},{l:"% vendite regione",f:r=>fP(r.quota_regione_pct),n:1},{l:"ft",f:r=>fN(r.ft),n:1},{l:"% spazio",f:r=>fP(r.quota_spazio_pct),n:1},{l:"€/ft",f:r=>fN(r.vendite_per_ft,1),n:1},{l:"Indice spazio",f:r=>idxC(r.indice_spazio),n:1}],R)+'<p class="hint">Lo spazio (ft) della regione non è nel SAS.</p></section>';
+  const sp=d.azioni.find(a=>a.tipo==="Spazio tra reparti"),R2=d.reparti.slice().sort((a,b)=>a.ft_proposta-b.ft_proposta||a.reparto.localeCompare(b.reparto));
+  h+='<section class="ss"><h3>Spazio tra reparti</h3>'+(sp?'<div class="callout"><b>'+esc(sp.azione)+'</b><span>'+esc(sp.perche)+'</span></div>':'<p class="hint">Nessuno spostamento tra reparti questa settimana.</p>')+
+    tbl([{l:"Reparto",f:r=>esc(r.reparto+" "+r.nome)},{l:"ft oggi",f:r=>fN(r.ft),n:1},{l:"% spazio",f:r=>fP(r.quota_spazio_pct),n:1},{l:"% vendite",f:r=>fP(r.quota_vendite_pct),n:1},{l:"ft in linea",f:r=>fN(r.ft_in_linea_vendite),n:1},{l:"Proposta",f:r=>r.ft_proposta?'<span class="'+(r.ft_proposta>0?"pos":"neg")+'">'+(r.ft_proposta>0?"+":"−")+fN(Math.abs(r.ft_proposta))+' ft</span>':"—",n:1},{l:"€/ft",f:r=>fN(r.vendite_per_ft,1),n:1},{l:"Azione",f:r=>esc(r.azione)}],R2)+'</section>';
+  const OP=d.reparti.slice().sort((a,b)=>a.opportunita_eur-b.opportunita_eur);
+  h+='<section class="ss"><h3>Opportunità per reparto</h3>'+tbl([{l:"Reparto",f:r=>esc(r.reparto+" "+r.nome)},{l:"Opportunità €",f:r=>opp(r.opportunita_eur),n:1},{l:"Sottosezione con più potenziale",f:r=>{const x=d.sottosez.find(s=>s.reparto===r.reparto&&s.tipo==="Potenziale");return x?esc(strip4(x.sottosezione)):"—"}},{l:"Sezione",f:r=>{const x=d.sottosez.find(s=>s.reparto===r.reparto&&s.tipo==="Potenziale");return x?esc(x.sezione.slice(4)):"—"}},{l:"Potenziale",f:r=>{const x=d.sottosez.find(s=>s.reparto===r.reparto&&s.tipo==="Potenziale");return x?'+'+fE(x.potenziale_sett)+'/sett':"—"},n:1}],OP)+'</section>';
+  h+='<section class="ss"><h3>Dove investire</h3>'+tbl([{l:"Reparto",f:r=>esc(r.reparto+" "+r.nome)},{l:"Giudizio",f:r=>giu(r.giudizio)},{l:"€/ft",f:r=>fN(r.vendite_per_ft,1),n:1},{l:"Opportunità €",f:r=>opp(r.opportunita_eur),n:1},{l:"Copertura gg",f:r=>fN(r.copertura_gg,1),n:1},{l:"Stock in eccesso €",f:r=>'<span class="'+(r.stock_vs_rif_eur<0?"neg":"")+'">'+fSE(r.stock_vs_rif_eur)+'</span>',n:1},{l:"Cosa fare",f:r=>esc(r.cosa_fare)}],d.reparti.slice().sort((a,b)=>["Investire","Correggere","Ridurre","Mantenere","Senza spazio"].indexOf(a.giudizio)-["Investire","Correggere","Ridurre","Mantenere","Senza spazio"].indexOf(b.giudizio)),"wrap")+'<p class="hint">Stock in eccesso: stima a prezzo di vendita (vendite al giorno × giorni di copertura oltre il riferimento); negativo = stock che manca.</p></section>';
+  return h;
+}
+function sasResa(d){
+  const N=d.negozio,R=d.reparti.slice().sort((a,b)=>b.vendite_per_ft-a.vendite_per_ft);
+  const S3=d.sezioni.filter(s=>s.ft>=3&&s.vendite_per_ft!=null).sort((a,b)=>b.vendite_per_ft-a.vendite_per_ft);
+  const cols=[{l:"Sezione",f:s=>esc(s.sezione.slice(4))},{l:"Reparto",f:s=>esc(s.reparto+" "+s.nome_reparto)},{l:"€/ft",f:s=>fN(s.vendite_per_ft,1),n:1},{l:"ft",f:s=>fN(s.ft),n:1},{l:"Indice spazio",f:s=>idxC(s.indice_spazio),n:1}];
+  return '<section class="ss"><h3>Reparti per vendite al ft</h3>'+rankBars(R.map(r=>({name:r.reparto+" "+r.nome,v:r.vendite_per_ft})),N.vendite_per_ft,"€/ft")+'</section>'+
+    '<section class="ss"><h3>Le 15 sezioni che rendono di più</h3>'+tbl(cols,S3.slice(0,15))+'</section><section class="ss"><h3>Le 15 sezioni che rendono di meno</h3>'+tbl(cols,S3.slice(-15).reverse())+'<p class="hint">Solo sezioni con almeno 3 ft.</p></section>';
+}
+function sasRep(d,code){
+  const r=d.reparti.find(x=>x.reparto===code);if(!r)return "";const N=d.negozio;
+  const secs=d.sezioni.filter(s=>s.reparto===code).sort((a,b)=>b.vendite-a.vendite);
+  let h='<section class="ss"><h3 class="rh">'+esc(r.reparto+" "+r.nome)+' '+giu(r.giudizio)+'</h3><p class="sline">Vendite '+fE(r.vendite)+' ('+pctC(r.vs_budget_pct)+' vs budget), opportunità vs regione '+opp(r.opportunita_eur)+'. '+esc(r.cosa_fare)+'.</p>';
+  h+='<div class="ukpi sk">'+tile("Vendite",fE(r.vendite),'budget '+fE(r.budget)+' · '+pctC(r.vs_budget_pct))+tile("Opportunità vs regione",opp(r.opportunita_eur),r.opportunita_metodo)+
+    tile("Giudizio",giu(r.giudizio),esc(r.cosa_fare),"wide")+tile("Copertura",fN(r.copertura_gg,1)+' gg','riferimento '+fN(r.copertura_rif_gg,1)+' gg')+tile("Spazio",fN(r.ft)+' ft',fP(r.quota_spazio_pct)+' del negozio')+
+    tile("Vendite per ft",fN(r.vendite_per_ft,1)+' €','media negozio '+fN(N.vendite_per_ft,1)+' €')+tile("Indice spazio",idxC(r.indice_spazio),'100 = in proporzione')+'</div></section>';
+  h+='<section class="ss">'+pie(secs.map(s=>({name:s.sezione.slice(4),v:s.vendite})),"Vendite per sezione")+'</section>';
+  h+='<section class="ss"><h3>Vendite, regione e spazio per sezione</h3>'+bars3(secs.map(s=>({name:s.sezione.slice(4),a:s.quota_reparto_pct,b:s.quota_regione_pct,c:s.quota_spazio_pct,idx:s.indice_spazio})),["% del reparto","% del reparto in regione","% spazio nel reparto"])+'</section>';
+  h+='<section class="ss"><h3>Sezioni</h3>'+tbl([{l:"Sezione",f:s=>esc(s.sezione.slice(4))},{l:"% reparto",f:s=>fP(s.quota_reparto_pct),n:1},{l:"% regione",f:s=>fP(s.quota_regione_pct),n:1},{l:"Scarto",f:s=>'<span class="'+(s.scarto_regione_pt>0?"pos":s.scarto_regione_pt<0?"neg":"")+'">'+sg(s.scarto_regione_pt,x=>fN(x,1))+' pt</span>',n:1},{l:"Opportunità €",f:s=>opp(s.opportunita_eur),n:1},{l:"ft",f:s=>fN(s.ft),n:1},{l:"ft in linea",f:s=>fN(s.ft_in_linea_vendite),n:1},{l:"€/ft",f:s=>fN(s.vendite_per_ft,1),n:1},{l:"Indice",f:s=>idxC(s.indice_spazio),n:1},{l:"Azione",f:s=>esc(s.azione)},{l:"Sottosezione che traina",f:s=>esc(s.sottosez_traino||"—")},{l:"Opportunità in",f:s=>esc(s.sottosez_potenziale||"—")},{l:"Potenziale",f:s=>s.potenziale_sottosez_eur!=null?'+'+fE(s.potenziale_sottosez_eur):"—",n:1}],secs)+'</section>';
+  const sp=d.sottosez.filter(x=>x.reparto===code&&x.tipo==="Potenziale"),pf=d.sottosez.filter(x=>x.reparto===code&&x.tipo==="Punto di forza");
+  const sc=[{l:"Sottosezione",f:x=>esc(strip4(x.sottosezione))},{l:"Sezione",f:x=>esc(x.sezione.slice(4))},{l:"% reparto",f:x=>fP(x.quota_reparto_pct,2),n:1},{l:"% regione",f:x=>fP(x.quota_regione_pct,2),n:1},{l:"Potenziale",f:x=>'<span class="'+(x.potenziale_sett>0?"pos":"neg")+'">'+fSE(x.potenziale_sett)+'/sett</span>',n:1}];
+  h+='<section class="ss"><h3>Sottosezioni con più potenziale</h3>'+(sp.length?tbl(sc,sp):'<p class="hint">Nessuna sottosezione con almeno 50 € di potenziale.</p>')+'<h3>Punti di forza</h3>'+(pf.length?tbl(sc,pf):'<p class="hint">Nessuna sottosezione molto sopra la regione.</p>')+'<p class="hint">Potenziale = (% regione − % negozio nel reparto) × vendite del reparto. Negativo = vendiamo più della regione.</p></section>';
+  h+='<section class="ss"><h3>Dove investire nel reparto</h3>'+tbl([{l:"Sezione",f:s=>esc(s.sezione.slice(4))},{l:"Giudizio",f:s=>giu(s.giudizio)},{l:"€/ft",f:s=>fN(s.vendite_per_ft,1),n:1},{l:"Opportunità €",f:s=>opp(s.opportunita_eur),n:1},{l:"Copertura gg",f:s=>fN(s.copertura_gg,1),n:1},{l:"Cosa fare",f:s=>esc(s.cosa_fare)}],secs,"wrap fit")+'</section>';
+  const az=d.azioni.filter(a=>a.reparto===code);
+  h+='<section class="ss"><h3>Azioni per questo reparto</h3>'+(az.length?tbl(azCols.filter(c=>c.l!=="Reparto"),az,"az"):'<p class="hint">Nessuna azione per questo reparto.</p>')+'</section>';
+  return h;
+}
+function sasLegend(){
+  const it=[["Indice spazio","% vendite ÷ % spazio × 100. 100 = in proporzione; sopra 120 merita più spazio (verde); sotto 80 lo spazio rende poco (rosso). Tra reparti diversi va letto con cautela: calze e intimo rendono di più al ft per natura."],
+    ["€/ft","Vendite della settimana ÷ piedi lineari di spazio."],["ft in linea","% vendite × ft totali (del reparto per le sezioni, del negozio per i reparti). ft da spostare = ft in linea − ft attuali."],
+    ["Opportunità €","Finché il negozio non ha LY: (% vendite negozio − % vendite regione) × vendite di riferimento. Positiva (verde) = vendiamo più della regione; negativa (rosso) = vendiamo meno."],
+    ["Opportunità da recuperare","Somma delle opportunità negative dei reparti."],["Potenziale sottosezione","(% regione − % negozio nel reparto) × vendite del reparto. «Opportunità in» = la sottosezione con più potenziale (almeno 50 €); «che traina» = quella che vende di più."],
+    ["Copertura","Giorni di vendita coperti dallo stock, confrontati con la copertura di riferimento (DBO). Stock in eccesso € = vendite al giorno × (copertura − riferimento), stima a prezzo di vendita."],
+    ["Giudizio","Investire: €/ft almeno 5% sopra la media e opportunità negativa o indice ≥ 105. Mantenere: sopra la media e in linea con la regione, o nella media. Correggere: almeno 5% sotto la media e opportunità negativa (prima assortimento, presentazione e prezzi, poi lo spazio). Ridurre: sotto la media ma vende come la regione. Senza spazio: vende senza ft assegnati."],
+    ["Azioni di spazio","Sezioni: dare spazio con indice ≥ 120 e almeno 3 ft sotto il dovuto; togliere con indice ≤ 70 e almeno 3 ft in più. Reparti: ricevono con indice ≥ 105 e almeno 10 ft sotto; cedono con indice ≤ 95 e almeno 10 ft sopra. Ogni ft tolto viene dato a qualcun altro, con lo stesso totale."],
+    ["Limiti","Una settimana di vendite: non tiene conto di stagionalità, margine o attrezzatura minima. Lo spazio della regione non è nel SAS."]];
+  return '<details class="slegend"><summary>Come leggere questo report</summary><dl>'+it.map(([t,dd])=>'<dt>'+t+'</dt><dd>'+dd+'</dd>').join("")+'</dl></details>';
+}
+function bindSasUp(){const f=document.getElementById("sFile"),b=document.getElementById("sUp");if(!f||!b)return;b.onclick=()=>f.click();f.onchange=()=>{const file=f.files&&f.files[0];if(file)sasImport(file);f.value=""}}
+async function sasImport(file){
+  mountSheet('<h3>Analisi SAS</h3><p style="margin:0">Sto leggendo <b>'+esc(file.name)+'</b>… può richiedere qualche secondo.</p>',"var(--accent)");
+  let res;
+  try{const buf=await file.arrayBuffer();await new Promise(r=>setTimeout(r,60));res=AG.parseSas(buf,file.name)}
+  catch(e){closeSheet();toast("Non riesco a leggere questo file: controlla che sia il SAS (.xlsb) della settimana.");return}
+  const old=S.sas;
+  let h='<h3>Analisi SAS</h3><p style="margin:0"><b>'+esc(res.negozio.settimana)+'</b> · vendite '+fE(res.negozio.vendite)+' · '+res.reparti.length+' reparti, '+res.sezioni.length+' sezioni, '+res.azioni.length+' azioni.</p>';
+  if(res.nuovi.length)h+='<div class="confirm"><span>Reparti nuovi nel file: '+esc(res.nuovi.join(", "))+'. Li mostro come «Reparto NN»: dimmi che nome dare.</span></div>';
+  if(old)h+='<p class="hint" style="margin:0">Sostituisce l\'analisi salvata ('+esc(old.negozio.settimana)+').</p>';
+  h+='<div class="actions"><span class="sp"></span><button type="button" class="btn" id="cancel">Annulla</button><button type="submit" class="btn primary">Salva e mostra</button></div>';
+  mountSheet(h,"var(--accent)");
+  document.getElementById("cancel").onclick=closeSheet;
+  document.getElementById("sf").addEventListener("submit",async e=>{e.preventDefault();closeSheet();
+    const doc=JSON.parse(JSON.stringify(Object.assign({},res,{at:Date.now()})));
+    S.sas=doc;S.sasTab="piano";render("force");
+    await safe(col("sas").doc("last").set(doc),"Analisi "+res.negozio.settimana.split(" (")[0]+" salvata")});
 }
 
 /* ---------- avvisi e sveglie ---------- */
