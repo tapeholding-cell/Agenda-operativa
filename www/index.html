@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: calendario mensile (turno sopra il giorno, attività da fare sotto) e foglio del giorno diviso in 4 riquadri di urgenza; stessa struttura su telefono e computer. */
-:root{
+:root{--wk0:#E3EEF9;--wk1:#FBF0D6;--wk2:#E9E4F6;--wk3:#E2F1E8;
   --bg:#ECEEF1; --paper:#FFFFFF; --sunk:#F5F6F8; --ink:#1A2233; --muted:#667085; --line:#DDE1E8;
   --accent:#23324F; --on-accent:#FFFFFF; --ok:#2E7D57; --late:#B4232F;
   --p1:#B4232F; --p2:#C77A1E; --p3:#2F62A8; --p4:#3C7D5E;
@@ -21,14 +21,14 @@
   --f-body:"Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wk0:#1C2838;--wk1:#2E2818;--wk2:#272336;--wk3:#1B2C23;
   --bg:#0E1117; --paper:#161A22; --sunk:#1C212B; --ink:#E7EAF0; --muted:#98A1B3; --line:#29303D;
   --accent:#A9B8DA; --on-accent:#10141C; --ok:#5DC28E; --late:#F07A7F;
   --p1:#F07A7F; --p2:#E9A85A; --p3:#79A6E6; --p4:#6CC296;
   --w1:#8FA3CF; --w2:#78A9C9; --w3:#6FB3AE; --w4:#8EB384; --w5:#D4B05C; --w6:#CF94A8; --w7:#C9798D;
   --w5ink:#10141C; --wink:#10141C; --tint:9%;
   color-scheme:dark}}
-:root[data-theme="dark"]{
+:root[data-theme="dark"]{--wk0:#1C2838;--wk1:#2E2818;--wk2:#272336;--wk3:#1B2C23;
   --bg:#0E1117; --paper:#161A22; --sunk:#1C212B; --ink:#E7EAF0; --muted:#98A1B3; --line:#29303D;
   --accent:#A9B8DA; --on-accent:#10141C; --ok:#5DC28E; --late:#F07A7F;
   --p1:#F07A7F; --p2:#E9A85A; --p3:#79A6E6; --p4:#6CC296;
@@ -286,11 +286,18 @@ textarea.inp{font-family:var(--f-mono);font-size:13px;resize:vertical}
 .etab tr.today td{background:color-mix(in srgb,var(--accent) 9%,var(--paper))}
 .etab tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--line)}
 @media (max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}.pest{grid-column:1;grid-row:1;border-left:0;border-bottom:1px solid var(--line);position:static}.pgrid .ptable{grid-row:2}}
-.prow{display:grid;grid-template-columns:72px 64px 104px 104px 64px 104px 64px;justify-content:start;gap:6px;align-items:center;padding:4px 16px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.prow{display:grid;grid-template-columns:72px 60px 96px 96px 60px 96px 72px minmax(170px,320px);justify-content:start;gap:6px;align-items:center;padding:4px 16px;background:var(--wk,transparent);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .phead{align-items:end;line-height:1.15;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:0;padding-top:8px;padding-bottom:6px;text-align:center}.phead span:first-child{text-align:left}
 .prow.today{background:color-mix(in srgb,var(--accent) 9%,var(--paper));box-shadow:inset 3px 0 0 var(--accent)}
 .prow.past .pday{color:var(--muted)}
-.pweek{padding:10px 16px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border-top:1px solid var(--line)}
+.pweek{display:flex;align-items:baseline;gap:10px;padding:9px 16px 6px;font-size:12px;font-weight:600;color:var(--muted);border-top:2px solid color-mix(in srgb,var(--ink) 30%,var(--wk));background:var(--wk)}
+.pweek b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.phead{background:none}.prow.today{background:color-mix(in srgb,var(--accent) 14%,var(--wk))}
+.pcm{width:100%;min-width:0;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--paper) 70%,transparent);padding:7px 8px;font-size:13.5px;color:var(--ink)}
+.pcm:hover{border-color:var(--line)}.pcm:focus{outline:2px solid var(--accent);background:var(--paper)}
+.pcm::placeholder{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.pcmb{display:none;border:0;background:none;padding:0;font-size:14px;color:var(--muted)}
+.pcmh{text-align:left!important}.pcmb-sp{display:none}
 .pday{border:0;background:none;text-align:left;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.pday i{font-style:normal;color:var(--p2)}
 .pin{width:100%;min-width:0;border:1px solid color-mix(in srgb,var(--p2) 45%,var(--line));border-radius:7px;background:color-mix(in srgb,var(--p2) 13%,var(--paper));padding:7px 2px;font-size:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
 .pin::placeholder{color:color-mix(in srgb,var(--muted) 55%,transparent)}
@@ -307,7 +314,9 @@ textarea.inp{font-family:var(--f-mono);font-size:13px;resize:vertical}
 .ptot{border-top:2px solid var(--line);padding-top:10px;padding-bottom:10px;font-weight:800}.ptot .pv{color:var(--ink);font-weight:800}
 .pact{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
 @media (max-width:640px){.ukpi{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 10px 10px}.utop,.uimp,.pact,.pchart{padding-left:10px;padding-right:10px}.pnote{margin:0 10px 10px}
-  .dsk{display:none}.prow{grid-template-columns:44px repeat(2,minmax(0,1fr)) 36px minmax(0,1fr) 40px;justify-content:stretch;gap:4px;padding:3px 8px}.pweek{padding-left:10px}.pday{font-size:13px}.phead{font-size:9.5px;letter-spacing:0}.pnrow{padding-left:56px}.pin{padding:8px 1px}}
+  .dsk,.pcmh,.pcm-sp{display:none}.pcmb-sp{display:block}.prow{grid-template-columns:42px repeat(2,minmax(0,1fr)) 34px minmax(0,1fr) 38px 20px;justify-content:stretch;gap:4px;padding:3px 6px 3px 8px}
+  .pcmb{display:block}.pcm{grid-column:1/-1;display:none;margin:2px 0 3px;background:var(--paper);border-color:var(--line)}
+  .prow.hascm .pcm,.prow.cmopen .pcm{display:block}.prow.hascm .pcm:not(:focus){border-color:transparent;background:color-mix(in srgb,var(--paper) 60%,transparent);color:var(--p2);font-weight:600}.pweek{padding-left:10px}.pday{font-size:13px}.phead{font-size:9.5px;letter-spacing:0}.pnrow{padding-left:56px}.pin{padding:8px 1px}}
 
 /* HOME, IMPOSTAZIONI, TURNI TIPO */
 .vsw{display:inline-flex;gap:3px;margin:14px 16px 0;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -940,6 +949,8 @@ function bindEst(){const b=document.getElementById("pFill");if(!b)return;b.oncli
     l.forEach(d=>{const w=e.w[wd(d)-1],o=Object.assign({},days[d]||{});o.n=Math.round(w.n||0);o.m=Math.round(w.m||0);o.est=true;days[d]=o});
     await palSave(Object.assign({},S.pal,{days}));toast("Stima inserita in "+l.length+(l.length===1?" giorno":" giorni"));render("force")});
 }}
+/* settimana delle consegne: da mercoledì a martedì, con il numero di Week del suo lunedì */
+function palWkStart(d){return addDays(d,-((wd(d)-3+7)%7))}
 function renderPal(){
   const p=S.pal,rows=palRows(),t=today(),first=rows[0].d,last=rows[20].d;
   const tot=k=>rows.reduce((s,r)=>s+r[k],0),now=rows.find(r=>r.d===t),neg=rows.filter(r=>r.at9<0||r.end<0);
@@ -949,16 +960,18 @@ function renderPal(){
   if(p.note)h+='<div class="pnote">📌 '+esc(p.note)+'</div>';
   h+=palKpi(rows);
   h+='<div class="pchart"><div class="hint"><span class="lg" style="--c:color-mix(in srgb,var(--accent) 45%,var(--paper))"></span>Pallet a fine giornata · <span class="lg dot" style="--c:var(--p2)"></span>Pallet alle 9</div><div class="pscroll">'+palChart(rows)+'</div></div>';
-  h+='<div class="pgrid"><div class="pest" id="pEst">'+palEstHTML()+'</div><div class="ptable"><div class="prow phead"><span>Giorno</span><span class="dsk">Pallet iniziali</span><span class="ph-in">Lavorati notturno</span><span class="ph-in">Lavorati alle 6</span><span>Pallet alle 9</span><span class="ph-in">Pallet ricevuti</span><span>Pallet a fine giornata</span></div>';
+  h+='<div class="pgrid"><div class="pest" id="pEst">'+palEstHTML()+'</div><div class="ptable"><div class="prow phead"><span>Giorno</span><span class="dsk">Pallet iniziali</span><span class="ph-in">Lavorati notturno</span><span class="ph-in">Lavorati alle 6</span><span>Pallet alle 9</span><span class="ph-in">Pallet ricevuti</span><span>Pallet a fine giornata</span><span class="pcmh">Commento</span></div>';
   rows.forEach(r=>{
-    if(r.i%7===0)h+='<div class="pweek">'+(off?'Settimana':'Settimana '+(r.i/7+1))+' · '+esc(shortDate(r.d))+' – '+esc(shortDate(addDays(r.d,6)))+'</div>';
+    const ws=palWkStart(r.d),wn=fyWeek(ws),wc='var(--wk'+(wn%4)+')';
+    if(r.i===0||r.d===ws)h+='<div class="pweek" style="--wk:'+wc+'"><b>Week '+wn+'</b><span>'+esc(WD[2])+' '+esc(shortDate(ws))+' – '+esc(WD[1])+' '+esc(shortDate(addDays(ws,6)))+'</span></div>';
     const inp=(k,lab)=>'<input class="pin" type="number" inputmode="numeric" min="0" enterkeyhint="next" id="pi-'+k+'-'+r.d+'" data-d="'+r.d+'" data-k="'+k+'" value="'+(has(r.x[k])?esc(r.x[k]):'')+'" placeholder="'+palPh(r,k)+'"'+(r.x.est&&k!=="r"?' data-est="1"':'')+' aria-label="'+lab+' '+esc(shortDay(r.d))+'">';
-    h+='<div class="prow'+(r.d===t?' today':'')+(r.d<t?' past':'')+'" data-row="'+r.d+'"><button class="pday" data-day="'+r.d+'"><b>'+esc(WD[wd(r.d)-1])+'</b> '+parse(r.d).getDate()+(r.x.note?' <i>✎</i>':'')+'</button>'+
+    h+='<div class="prow'+(r.d===t?' today':'')+(r.d<t?' past':'')+(r.x.note?' hascm':'')+'" style="--wk:'+wc+'" data-row="'+r.d+'"><button class="pday" data-day="'+r.d+'"><b>'+esc(WD[wd(r.d)-1])+'</b> '+parse(r.d).getDate()+'</button>'+
       '<span class="pv dsk" data-o="ini">'+r.ini+'</span>'+inp("n","Lavorati notturno")+inp("m","Lavorati alle 6")+
-      '<span class="pv'+(r.at9<0?' neg':'')+(r.est?' estv':'')+'" data-o="at9">'+(r.est?'≈':'')+r.at9+'</span>'+inp("r","Pallet ricevuti")+'<span class="pv end'+(r.end<0?' neg':'')+(r.est?' estv':'')+'" data-o="end">'+(r.est?'≈':'')+r.end+'</span></div>';
-    if(r.x.note)h+='<div class="pnrow">'+esc(r.x.note)+'</div>';
+      '<span class="pv'+(r.at9<0?' neg':'')+(r.est?' estv':'')+'" data-o="at9">'+(r.est?'≈':'')+r.at9+'</span>'+inp("r","Pallet ricevuti")+'<span class="pv end'+(r.end<0?' neg':'')+(r.est?' estv':'')+'" data-o="end">'+(r.est?'≈':'')+r.end+'</span>'+
+      '<button class="pcmb" data-cm="'+r.d+'" aria-label="Commento '+esc(shortDay(r.d))+'" title="Commento">'+(r.x.note?'💬':'＋')+'</button>'+
+      '<input class="pcm" type="text" maxlength="200" enterkeyhint="done" id="pc-'+r.d+'" data-d="'+r.d+'" value="'+esc(r.x.note||"")+'" placeholder="Commento…" aria-label="Commento '+esc(shortDay(r.d))+'"></div>';
   });
-  h+='<div class="prow ptot"><span>Totali</span><span class="dsk"></span><span class="pv" data-t="n">'+tot("n")+'</span><span class="pv" data-t="m">'+tot("m")+'</span><span></span><span class="pv" data-t="r">'+tot("r")+'</span><span class="pv end" data-t="end">'+rows[20].end+'</span></div></div>';
+  h+='<div class="prow ptot"><span>Totali</span><span class="dsk"></span><span class="pv" data-t="n">'+tot("n")+'</span><span class="pv" data-t="m">'+tot("m")+'</span><span></span><span class="pv" data-t="r">'+tot("r")+'</span><span class="pv end" data-t="end">'+rows[20].end+'</span><span class="pcmb-sp"></span><span class="pcm-sp"></span></div></div>';
   h+='</div>';
   h+='<div class="pact">'+(off?'':'<button class="btn sm" id="pNext">Prossime 3 settimane →</button>')+'<button class="btn sm" id="pCopy">Copia riepilogo</button></div>';
   h+='<div class="uimp"><button class="linkbtn" id="pImp">Importa dal file Excel pallet</button><span class="hint"> · sostituisce il piano attuale</span><input type="file" id="pFile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>';
@@ -979,6 +992,11 @@ function renderPal(){
     el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();save();const n=ins[i+1];if(n)n.focus();else el.blur()}});
     el.addEventListener("blur",()=>setTimeout(()=>{const a=document.activeElement;if(S.palPending&&!(a&&a.tagName==="INPUT"&&main.contains(a))){S.palPending=false;render("force")}},50));
   });
+  main.querySelectorAll(".pcm").forEach(el=>{
+    const save=()=>{const d=el.dataset.d,v=el.value.trim(),cur=((S.pal.days||{})[d]||{}).note||"";if(v===cur)return;palSetDay(d,{note:v});const row=el.closest(".prow");if(row){row.classList.toggle("hascm",!!v);const b=row.querySelector(".pcmb");if(b)b.textContent=v?"💬":"＋"}};
+    el.addEventListener("change",save);el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}});
+    el.addEventListener("blur",()=>{save();setTimeout(()=>{const a=document.activeElement;if(S.palPending&&!(a&&a.tagName==="INPUT"&&main.contains(a))){S.palPending=false;render("force")}},50)})});
+  main.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{const row=b.closest(".prow");row.classList.add("cmopen");const i=row.querySelector(".pcm");if(i)i.focus()});
   const f=document.getElementById("pFile");document.getElementById("pImp").onclick=()=>f.click();
   f.onchange=()=>{const file=f.files&&f.files[0];if(file)palImport(file);f.value=""};
 }
@@ -998,16 +1016,16 @@ function palRefresh(){const rows=palRows();
 function openPalCfg(){
   const p=S.pal;
   let h='<h3>Piano pallet</h3>';
-  h+='<div class="field"><label class="lbl" for="pc-start">Data inizio</label><input class="inp" type="date" id="pc-start" value="'+esc(p.start||mondayOf(today()))+'"><span class="hint" id="pc-h"></span></div>';
+  h+='<div class="field"><label class="lbl" for="pc-start">Data inizio</label><input class="inp" type="date" id="pc-start" value="'+esc(p.start||palWkStart(today()))+'"><span class="hint" id="pc-h"></span></div>';
 
   h+='<div class="field"><label class="lbl" for="pc-note">Nota del piano</label><input class="inp" type="text" id="pc-note" value="'+esc(p.note||"")+'" placeholder="Es. target SOH 2.6"></div>';
   h+='<div class="actions"><span class="sp"></span><button type="button" class="btn" id="cancel">Annulla</button><button type="submit" class="btn primary">Salva</button></div>';
   mountSheet(h,"var(--accent)");
-  const hh=()=>{const v=document.getElementById("pc-start").value;document.getElementById("pc-h").textContent=v?(wd(v)===1?"Lunedì: ok.":"Attenzione: è "+WDL[wd(v)-1].toLowerCase()+", non lunedì."):""};hh();
+  const hh=()=>{const v=document.getElementById("pc-start").value;document.getElementById("pc-h").textContent=v?(wd(v)===3?"Mercoledì: le 3 settimane coincidono con le Week delle consegne.":"È "+WDL[wd(v)-1].toLowerCase()+": le Week delle consegne vanno da mercoledì a martedì, conviene iniziare di mercoledì."):""};hh();
   document.getElementById("pc-start").addEventListener("change",hh);
   document.getElementById("cancel").onclick=closeSheet;
   document.getElementById("sf").addEventListener("submit",async e=>{e.preventDefault();const g=id=>document.getElementById(id).value;
-    closeSheet();await palSave(Object.assign({},S.pal,{start:g("pc-start")||mondayOf(today()),note:g("pc-note").trim()}));toast("Piano salvato");render("force")});
+    const st=g("pc-start")||palWkStart(today()),nt=g("pc-note").trim();closeSheet();await palSave(Object.assign({},S.pal,{start:st,note:nt}));toast("Piano salvato");render("force")});
 }
 
 function openPalDay(d){
